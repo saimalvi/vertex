@@ -195,10 +195,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="consult-detail" style="border:none"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div><span>Email:</span><br><strong>hello@vertexlawmarketing.com</strong></div></div>
 </div>
 
-<form class="mstep-form" id="mstepForm" action="https://formsubmit.co/saim.alvi103@gmail.com" method="POST">
+<form class="mstep-form" id="mstepForm" action="https://formsubmit.co/hello@vertexlawmarketing.com" method="POST">
 <input type="hidden" name="_subject" value="New Quote Request - Vertex Law Marketing">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://www.vertexlawmarketing.com/index.html#consultation">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_next" value="https://www.vertexlawmarketing.com/thank-you.html">
 <input type="hidden" name="_template" value="table">
 
 <div class="f-row">
@@ -235,8 +235,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script><script>
 document.getElementById('mstepForm').addEventListener('submit',function(){
   var b=document.getElementById('submitBtn');
-  b.textContent='\u2713 Submitted!';
-  b.style.background='#2d6a2e';
+  try{sessionStorage.setItem('vlm_lead','quote')}catch(e){}
+  b.textContent='Sending\u2026';
   b.disabled=true;
 });
 </script><script>
@@ -279,9 +279,10 @@ document.getElementById('mstepForm').addEventListener('submit',function(){
 <div id="auditFormWrap">
 <h3 class="audit-modal-title">Free Law Firm Marketing Audit</h3>
 <p class="audit-modal-sub">Get a detailed review of your website, SEO, and online presence — completely free.</p>
-<form id="auditForm" action="https://formsubmit.co/saim.alvi103@gmail.com" method="POST" target="audit-iframe">
+<form id="auditForm" action="https://formsubmit.co/hello@vertexlawmarketing.com" method="POST">
 <input type="hidden" name="_subject" value="Free Marketing Audit Request - Vertex Law Marketing">
-<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://www.vertexlawmarketing.com/thank-you.html">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_template" value="table">
 <div class="audit-row">
 <div class="audit-field"><label>First Name <span>*</span></label><input name="First Name" placeholder="First Name" required></div>
@@ -299,12 +300,6 @@ document.getElementById('mstepForm').addEventListener('submit',function(){
 </div>
 <button type="submit" class="audit-submit-btn">Get My Free Audit</button>
 </form>
-<iframe name="audit-iframe" style="display:none"></iframe>
-</div>
-<div id="auditSuccess" style="display:none;text-align:center;padding:40px 20px">
-<svg viewBox="0 0 24 24" style="width:56px;height:56px;stroke:#5a7d50;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
-<h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;color:#1c2b1c;margin-bottom:10px">Thanks! Your Free Law Firm Marketing Audit is being prepared.</h3>
-<p style="font-size:.92rem;color:#777;line-height:1.7">We'll review your website and send insights shortly.</p>
 </div>
 </div>
 </div>
@@ -313,10 +308,11 @@ function openAuditModal(){document.getElementById('auditModal').classList.add('a
 function closeAuditModal(){document.getElementById('auditModal').classList.remove('active');document.body.style.overflow=''}
 document.getElementById('auditModal').addEventListener('click',function(e){if(e.target===this)closeAuditModal()});
 document.getElementById('auditForm').addEventListener('submit',function(){
-  setTimeout(function(){
-    document.getElementById('auditFormWrap').style.display='none';
-    document.getElementById('auditSuccess').style.display='block';
-  },300);
+  try{sessionStorage.setItem('vlm_lead','audit')}catch(e){}
+  var b=this.querySelector('.audit-submit-btn');
+  b.textContent='Sending\u2026';
+  b.disabled=true;
 });
+window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 </script>
 </body></html>
