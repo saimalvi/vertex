@@ -1215,3 +1215,27 @@ select:focus-visible,textarea:focus-visible,
   .solutions-img{opacity:1!important;transform:none!important}
   .testimonials-bar.testi-pre-anim{opacity:1!important;transform:none!important}
 }
+
+/* Website design page: content sections */
+.wb-sec{background:#fff;padding:70px 0}
+.wb-alt{background:#f4f6f8}
+.wb-sec h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800;color:var(--navy);line-height:1.2;margin:0 auto 16px;text-align:center;max-width:780px}
+.wb-intro{max-width:700px;margin:0 auto 40px;text-align:center;color:var(--g600);line-height:1.8}
+.wb-sec h3{font-size:1.15rem;font-weight:700;color:var(--navy);margin:0 0 8px}
+.wb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px}
+.wb-grid p,.wb-two li,.wb-faq p{color:var(--g600);line-height:1.75;font-size:1rem}
+.wb-sec p a,.wb-links a{color:#0f7683;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.wb-two{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:920px;margin:0 auto}
+.wb-two>div{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:28px}
+.wb-two ul{margin:0;padding-left:20px;list-style:disc}
+.wb-two li{margin-bottom:8px}
+.wb-more{text-align:center;margin:-18px 0 0}
+.wb-links{list-style:none;margin:28px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 32px;max-width:820px}
+.wb-links a{display:inline-block;padding:6px 0}
+.wb-faq{max-width:780px;margin:28px auto 0}
+.wb-faq details{border-bottom:1px solid var(--g200)}
+.wb-faq summary{cursor:pointer;padding:18px 0;font-weight:700;color:var(--navy);font-size:1.05rem}
+.wb-faq p{margin:0 0 20px}
+@media(max-width:860px){.wb-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wb-sec{padding:52px 0}.wb-grid,.wb-two{grid-template-columns:1fr}.wb-grid{gap:26px}}
+.pa-card h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
