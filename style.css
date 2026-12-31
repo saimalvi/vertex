@@ -1240,3 +1240,13 @@ select:focus-visible,textarea:focus-visible,
 @media(max-width:620px){.wb-sec{padding:52px 0}.wb-grid,.wb-two{grid-template-columns:1fr}.wb-grid{gap:26px}}
 .pa-card h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
 .wb-two p{color:var(--g600);line-height:1.75;margin:0}
+
+/* Article tables and sample wording */
+.post-table{overflow-x:auto;margin:0 0 26px}
+.post-table table{width:100%;border-collapse:collapse;font-size:.98rem}
+.post-table th{text-align:left;padding:10px 14px 10px 0;border-bottom:2px solid #1c2b1c;color:#1c2b1c;font-weight:700}
+.post-table td{padding:12px 14px 12px 0;border-bottom:1px solid var(--g200);line-height:1.6;color:#333;vertical-align:top}
+.post-sample{background:var(--g100);border:1px solid var(--g200);border-radius:12px;padding:22px 24px 6px;margin:0 0 26px}
+.post-sample .post-sample-label{font-size:.9rem;font-weight:700;color:var(--green);margin-bottom:8px}
+.post-sample p{margin-bottom:16px}
+.post-sources{font-size:.95rem}
