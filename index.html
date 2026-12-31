@@ -201,11 +201,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="consult-detail" style="border:none"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><div><span>Email:</span><br><strong>saim.alvi103@gmail.com</strong></div></div>
 </div>
 
-<form class="mstep-form" id="mstepForm" action="https://formsubmit.co/saim.alvi103@gmail.com" method="POST">
+<form class="mstep-form" id="mstepForm" action="mailto:saim.alvi103@gmail.com" method="POST" enctype="text/plain">
 <input type="hidden" name="_subject" value="New Website Quote Request - Vertex Law Marketing">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<input type="hidden" name="_next" value="https://www.vertexlawmarketing.com/thank-you.html">
-<input type="hidden" name="_template" value="table">
 
 <div class="f-row">
 <div><label>First Name<span class="req">*</span></label><input name="First Name" placeholder="First Name" required></div>
@@ -239,12 +237,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div><h4>Practice Areas</h4><ul><li><a href="blog-personal-injury-marketing.html">Personal Injury</a></li><li><a href="blog-criminal-defense-marketing.html">Criminal Defense</a></li><li><a href="blog-family-law-seo.html">Family Law</a></li><li><a href="blog-immigration-law-firm-seo.html">Immigration</a></li></ul></div>
 </div><div class="footer-bottom"><div class="footer-copy">&copy; Vertex Law Marketing 2026 &middot; <a href="privacy-policy.html" style="color:inherit">Privacy Policy</a> &middot; <a href="terms.html" style="color:inherit">Terms</a></div></div></div></footer><script>var t=document.getElementById("testiTrack");if(t)t.innerHTML+=t.innerHTML;var l=document.getElementById("logoTrack");if(l)l.innerHTML+=l.innerHTML;</script><script>
 </script><script>
-document.getElementById('mstepForm').addEventListener('submit',function(){
-  var b=document.getElementById('submitBtn');
-  try{sessionStorage.setItem('vlm_lead','quote')}catch(e){}
-  b.textContent='Sending\u2026';
-  b.disabled=true;
-});
 </script><script>
 (function(){
   var ham=document.querySelector('.hamburger');
@@ -285,11 +277,9 @@ document.getElementById('mstepForm').addEventListener('submit',function(){
 <div id="auditFormWrap">
 <h3 class="audit-modal-title">Free Law Firm Website Review</h3>
 <p class="audit-modal-sub">Send us your website and we will tell you what is working, what is costing you clients, and what to fix first.</p>
-<form id="auditForm" action="https://formsubmit.co/saim.alvi103@gmail.com" method="POST">
+<form id="auditForm" action="mailto:saim.alvi103@gmail.com" method="POST" enctype="text/plain">
 <input type="hidden" name="_subject" value="Free Website Review Request - Vertex Law Marketing">
-<input type="hidden" name="_next" value="https://www.vertexlawmarketing.com/thank-you.html">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<input type="hidden" name="_template" value="table">
 <div class="audit-row">
 <div class="audit-field"><label>First Name <span>*</span></label><input name="First Name" placeholder="First Name" required></div>
 <div class="audit-field"><label>Last Name</label><input name="Last Name" placeholder="Last Name"></div>
@@ -313,12 +303,48 @@ document.getElementById('mstepForm').addEventListener('submit',function(){
 function openAuditModal(){document.getElementById('auditModal').classList.add('active');document.body.style.overflow='hidden'}
 function closeAuditModal(){document.getElementById('auditModal').classList.remove('active');document.body.style.overflow=''}
 document.getElementById('auditModal').addEventListener('click',function(e){if(e.target===this)closeAuditModal()});
-document.getElementById('auditForm').addEventListener('submit',function(){
-  try{sessionStorage.setItem('vlm_lead','audit')}catch(e){}
-  var b=this.querySelector('.audit-submit-btn');
-  b.textContent='Sending\u2026';
-  b.disabled=true;
-});
-window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
+
+// Lead forms. With a Web3Forms access key (public by design) leads are emailed for us.
+// Without one, or if the service fails, the visitor can send the same details by email.
+(function(){
+  var ACCESS_KEY='';
+  var INBOX='saim.alvi103@gmail.com';
+  var CALL='https://calendly.com/saim-alvi103/15-minute-discovery-call?hide_gdpr_banner=1&primary_color=d48a2c';
+  function collect(form){
+    var out={};
+    new FormData(form).forEach(function(v,k){v=String(v).trim();if(k.charAt(0)!=='_'&&v)out[k]=v});
+    return out;
+  }
+  function fallback(form,data,subject){
+    var body=Object.keys(data).map(function(k){return k+': '+data[k]}).join('\r\n');
+    var box=form.querySelector('.lead-fallback');
+    if(!box){box=document.createElement('div');box.className='lead-fallback';box.setAttribute('role','status');box.tabIndex=-1;form.appendChild(box)}
+    box.innerHTML='<h3>One more step</h3><p>Your request has not been sent yet. Tap the button to open an email with your details filled in, then press send.</p>'
+      +'<a class="lead-mail">Open my email</a><p>No email app on this device? Write to <strong></strong> or <a class="lead-call" target="_blank" rel="noopener">book a free call</a>.</p>';
+    box.querySelector('.lead-mail').href='mailto:'+INBOX+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    box.querySelector('strong').textContent=INBOX;
+    box.querySelector('.lead-call').href=CALL;
+    box.querySelector('.lead-mail').addEventListener('click',function(){if(window.gtag)gtag('event','lead_email_opened',{form_name:form.id})});
+    box.focus();box.scrollIntoView({block:'center'});
+  }
+  function wire(id,name){
+    var form=document.getElementById(id),btn=form.querySelector('button[type=submit]'),label=btn.textContent;
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(form.elements['_honey'].value)return;
+      var data=collect(form),subject=form.elements['_subject'].value;
+      if(!ACCESS_KEY){fallback(form,data,subject);return}
+      btn.disabled=true;btn.textContent='Sending\u2026';
+      var payload=Object.assign({access_key:ACCESS_KEY,subject:subject,from_name:'Vertex website',email:data.Email},data);
+      var stop=window.AbortController?new AbortController():null,timer=setTimeout(function(){if(stop)stop.abort()},15000);
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:stop?stop.signal:undefined})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error('not sent')})})
+        .then(function(){try{sessionStorage.setItem('vlm_lead',name)}catch(e){}location.href='thank-you.html'})
+        .catch(function(){fallback(form,data,subject)})
+        .then(function(){clearTimeout(timer);btn.disabled=false;btn.textContent=label});
+    });
+  }
+  wire('mstepForm','quote');wire('auditForm','audit');
+})();
 </script>
 </body></html>
